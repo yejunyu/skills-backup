@@ -73,7 +73,6 @@ Orchestrate 的协调者本地运行，只写 brief。状态在当前 agent stor
 
 - pstack 的 Opening a PR 和 Feature 步骤要求 liberal commit。用户规则是没明确要求就不提交。过夜或开 PR 之前先说「不要 commit，除非我明确说」。
 - 不可逆动作两边一致：force-push、部署、删数据要停。
-- 已有的 `tdd`、`grilling`、`prototype`、`diagnosing-bugs`、Karpathy / Ponytail 不要和对应 playbook 叠着喊。mode 已经会在便宜测试路径上走 `/tdd`，在跨边界时走 architect。`grilling` 是对人追问方案；`/interrogate` 是多模型拆 diff。要第二意见用后者。
-- Plan mode 可以先用。不要再同时开 `planning-with-files` 和 Orchestrate 的 store，两套账本会分叉。
+- 已有的 `tdd`、`grilling`、`prototype`、`diagnosing-bugs`、Ponytail 不要和对应 playbook 叠着喊。mode 已经会在便宜测试路径上走 `/tdd`，在跨边界时走 architect。`grilling` 是对人追问方案；`/interrogate` 是多模型拆 diff。要第二意见用后者。
 
 先不要开的：Benny（Slack 缺陷分诊自动化，文件默认不注册成 slash skill）、`/make-bot-ui`、`/automate-me`（从自己的 transcript 抽一个个人 mode，等 poteto-mode 用顺了再考虑）。

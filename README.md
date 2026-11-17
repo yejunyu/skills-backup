@@ -17,10 +17,7 @@ npx skills find <关键词>         # 搜索；目录 https://skills.sh/
 
 ```bash
 # 公开 skill
-npx skills add OthmanAdi/planning-with-files -g -y --skill planning-with-files
-npx skills add zeromicro/zero-skills -g -y
 npx skills add github/awesome-copilot -g -y -s excalidraw-diagram-generator
-npx skills add forrestchang/andrej-karpathy-skills -g -y -s karpathy-guidelines
 
 # Matt Pocock 工程套件（安装时务必带上 setup-matt-pocock-skills）
 npx skills add mattpocock/skills -g -y
@@ -34,9 +31,8 @@ cp -R ~/.cursor/skills/i-have-adhd ~/.workbuddy/skills/        # WorkBuddy：npx
 ~/.bun/bin/pi install https://github.com/ayghri/i-have-adhd    # Pi 原生包（pi 不在 PATH，二进制在 ~/.bun/bin/pi）
 
 # 自维护：学习教练（本仓库）
-# 复制 guided-code-learning/ 到 ~/.codex/skills/guided-code-learning
-# 复制 tenx-learning/ 到 ~/.codex/skills/tenx-learning
-# Cursor 再用一份：~/.cursor/skills/ 下各复制一次
+# 复制 learning-coach/ 到 ~/.codex/skills/learning-coach
+# Cursor 再用一份：~/.cursor/skills/learning-coach/
 
 # 自维护：Figma 高保真还原（独立仓库）
 # git clone https://github.com/yejunyu/figma-ui-fidelity-kit.git
@@ -105,29 +101,11 @@ npx skills add RoundTable02/tutor-skills -g -y
 
 ### 其它 skill
 
-#### planning-with-files
-
-[OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files)
-
-多步任务（大约 5 次工具调用以上）时用。在**项目根**（不是 skill 目录）维护三份文件：`task_plan.md`（阶段）、`findings.md`（发现）、`progress.md`（日志）。`/clear` 或崩溃后靠磁盘上的计划接上。入口常是 `/planning-with-files:plan`。
-
-#### zero-skills
-
-[zeromicro/zero-skills](https://github.com/zeromicro/zero-skills)
-
-写 go-zero（REST / RPC / 数据库 / 熔断）时加载。可以说 `/zero-skills`，或直接问「用 go-zero 怎么做 X」。它按 Handler → Logic → Model 约束写法，并引用 `goctl`。
-
 #### excalidraw-diagram-generator
 
 [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills/excalidraw-diagram-generator)
 
 说「画流程图 / 架构图 / 思维导图 / 时序图」，它产出可在 Excalidraw 打开的 `.excalidraw`。支持流程图、关系图、思维导图、架构、数据流、泳道、类图、时序、ER。Obsidian 里手绘风格用下面的 `excalidraw-diagram`。
-
-#### karpathy-guidelines
-
-[forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)
-
-写代码时的行为约束，不用单独下命令。四条：先想清楚再写、能少就少、只改该改的、用可验证的目标收尾。小事自行判断，不必每句都走这套。
 
 #### i-have-adhd
 
@@ -145,31 +123,20 @@ npx skills add RoundTable02/tutor-skills -g -y
 
 ### 自维护
 
-#### guided-code-learning
+#### learning-coach
 
-本仓库 [`guided-code-learning/`](./guided-code-learning/)。复制到 `~/.codex/skills/guided-code-learning`。
+本仓库 [`learning-coach/`](./learning-coach/)。一个入口，按目标选择两种模式：
 
-学习不是一轮讲完。说「用 guided-code-learning 学 xxx」：
+| 模式 | 用途 | 例子 |
+| --- | --- | --- |
+| 简报 | 多视角检索、梳理分歧和盲点，交付修订后的一页判断 | 「用 learning-coach 帮我了解这个领域，只要简报」 |
+| 课程 | 提炼核心概念、排课、讲解与练习、测验过关、结业任务和速查表 | 「用 learning-coach 系统学 xxx，边学边做，不要直接给答案」 |
 
-1. 网上核对，只留最重要的约 20%（大约 5～10 个概念）。
-2. 排成小章节，每章有练习和测验；不过关不翻章。
-3. 全部通过后再做结业大作业。
+简报之后可以继续进入课程，沿用同一份材料和进度。练习和测验由用户作答；没有掌握证据不记为通过。
 
-进度写在项目的 `.learning/<主题>/`（`COURSE.md`、`syllabus.md`、`progress.md`、`capstone.md`）。新会话先读这些文件再继续。
+新主题默认放在 `~/code/learning/<主题>/`，按阶段保存简报、课程、大纲、作业、速查表和进度。已有项目 `.learning/`、`loop.md` 或 `path.md` 时继续原位置，不自动迁移或复制。
 
-Obsidian 知识库 + 测验用下面的 `tutor-skills`。
-
-#### tenx-learning
-
-本仓库 [`tenx-learning/`](./tenx-learning/)。复制到 `~/.codex/skills/tenx-learning`，Cursor 再复制到 `~/.cursor/skills/tenx-learning`。
-
-打开一个陌生领域，或在写文章、做决策、面试、投资、谈判、演讲之前先建立判断。说「十倍速学 xxx」或「用 STORM 看看 xxx」：
-
-1. 五视角对着检索结果互相质疑，压成一页简报，再挑刺改一版。
-2. 只留五个真实资源，标出你在五级阶梯的哪一级，把核心约 20% 排成 10 次课。
-3. 一次一题考到答不上来，费曼补缺口，最后压成一页速查表。
-
-进度写在 `~/code/learning/<主题>/` 的 `brief.md`、`path.md`、`cheatsheet.md`、`loop.md`，不写进当前仓库。和 `guided-code-learning` 分开：那个不代做、要过关才翻章；这个先搭判断和结构。要改成课程制时，阶段二之后交给 `guided-code-learning`。
+检索使用当前环境已有的工具；偏好的工具不可用时说明后使用已有替代，不依赖额外安装的搜索技能。这里只保存技能文件，使用前按需要复制到客户端的技能目录；本次合并不会安装到客户端。
 
 #### figma-ui-fidelity
 
@@ -294,7 +261,7 @@ node ponytail/scripts/cursor-hooks.js install
 1. `/tutor-setup`：扫描当前目录（PDF / Markdown / 网页 / 代码库），生成带笔记、仪表盘、练习题的 `StudyVault/`。
 2. `/tutor`：无提示测验，按概念记进度；弱项再钻。
 
-和编程侧的 `guided-code-learning` 不同：那个是章节制教练（讲→练→过关）；这个是「先建库，再反复测」。
+`learning-coach` 的课程模式用于讲解、练习和章节过关；这里的 tutor-skills 用于先建 Obsidian 知识库，再反复测验。
 
 ---
 
