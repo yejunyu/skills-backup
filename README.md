@@ -2,12 +2,64 @@
 
 换机时按下面命令安装或更新。本仓库只记来源和用法，不保存公开 skill 的文件快照。
 
-需要 Node.js（`npx skills`）。装完重启 Codex，或重新打开 Cursor。
+换机只恢复中文开发工作流时，直接看 [dev-flow 换机安装](#dev-flow-换机安装)。下方通过 `npx skills` 安装的其他技能需要 Node.js。装完重启 Codex，或重新打开 Cursor。
 
 ```bash
 npx skills update -g -y          # 更新已装的全部全局 skill
 npx skills find <关键词>         # 搜索；目录 https://skills.sh/
 ```
+
+---
+
+## dev-flow 换机安装
+
+可以把下面这句话交给新电脑上的 AI。
+
+> 请按本仓库 README 的「dev-flow 换机安装」配置三条中文工作流。先检查已有安装，复用同源仓库，保留个人配置。只装这部分，不要安装后面的工具清单。用临时样例验证上游技能确实被调用，并报告两套来源的版本。
+
+### 首次安装
+
+[dev-flow](./dev-flow/SKILL.md) 只负责选流程和传递结果。三份 [playbook](./dev-flow/playbooks/) 直接引用用户目录中两套上游技能，依赖模板和参考资料也从原仓库读取。需要 Git，无需 Node.js、ZIP、安装脚本或全局 AGENTS.md。
+
+1. 在本机长期保留这份 skills-backup 仓库。进入仓库根目录，确认有 `dev-flow/SKILL.md`。检查下方三个目标，连同软链接一起检查。命令适用于 macOS / Linux 的空目标，已有项按下一节处理。
+2. 安装 [pstack 镜像](https://github.com/backnotprop/pstack) 和 [Matt Pocock](https://github.com/mattpocock/skills) 的完整上游目录，再链接本仓库的入口。两个来源放在技能自动发现目录外，避免把全部子技能暴露给普通请求。
+
+```sh
+mkdir -p "$HOME/.agents/sources" "$HOME/.agents/skills"
+git clone --depth 1 https://github.com/backnotprop/pstack.git "$HOME/.agents/sources/pstack"
+git clone --depth 1 https://github.com/mattpocock/skills.git "$HOME/.agents/sources/mattpocock"
+ln -s "$PWD/dev-flow" "$HOME/.agents/skills/dev-flow"
+```
+
+3. 确认 `~/.agents/skills/dev-flow/SKILL.md` 可读。客户端若不扫描该目录，将它的用户技能目录下的 `dev-flow` 链接到同一入口，例如 Claude Code 的 `~/.claude/skills/dev-flow`。不支持链接时只复制本仓库的 `dev-flow/`，以后更新入口需重新复制。Windows 上使用对应的用户主目录和目录联接。
+4. 重新打开会话。若客户端不识别中文口令，手动选择 `dev-flow` 再发送请求。只点名入口时按任务自动选流程。需要确认时在原会话回答。普通开发、部署、验收和讨论口令不应进入流程。
+
+### 已有安装与更新
+
+- 同源 Git 仓库可以直接复用。若在其他位置，将上面对应的空目标链接到该仓库根目录。核对 `git remote get-url origin`、分支和 `git status --short`。出现本地改动、分叉、不同来源或同名目录时保留现场，避免强制覆盖。旧版入口含内置 skills 时，先移到技能搜索目录外保存，再链接新入口。已正确指向的链接不用重建。
+- 更新时在工作区干净的前提下分别执行下列命令。skills-backup 中的入口通过链接生效。上游更新后新会话直接读取新文件，无需重打包。只更新下方清单中的独立插件或运行 `npx skills update` 不会更新这两个 Git 目录。
+
+```sh
+git pull --ff-only
+git -C ~/.agents/sources/pstack pull --ff-only
+git -C ~/.agents/sources/mattpocock pull --ff-only
+```
+
+### 让 AI 验收
+
+先检查入口和三份 playbook 的全部路径，核对技能名称及上游来源。两套都有 tdd，工作流选用 Matt 的 `skills/engineering/tdd`。如果上游改名或移动，说明缺失的路径和受影响阶段，核实替代项后再更新链接。不要复制旧版正文来补缺。
+
+每条用独立会话和临时样例运行，核对实际读取的上游文件、测试输出和交付物。禁止操作真实部署、外部工单或生产数据。
+
+| 口令示例 | 依次调用 | 核对结果 |
+| --- | --- | --- |
+| 小需求 修复等于补货线时库存清单和计数漏项 | in-your-own-words → tdd → correct | 复现漏项，测试先失败再通过 |
+| 大需求 为账本添加分类汇总和 CSV 导出 | reframe → grilling → to-spec → to-tickets → tdd → create-verification-skill → handoff | 确认需求后核对规格、任务、实际导出、回读和交接 |
+| 日常优化 检查重复判断、补回归测试并精简规则 | improve-codebase-architecture → retro → no-prose | 核对报告、回归保护和保留的操作限制 |
+
+再去掉「小需求」口令做一次对照，检查是否打开了 playbook 或执行了子技能。若客户端倾向于提前提及入口，可在个人规则中选填下句。
+
+> 仅在我明确选择 dev-flow，或将「小需求」「大需求」「日常优化」「帮我想想」「打磨需求」「防止再犯」「交接」「说人话」用作开头口令时加载它。只延续同一未完成任务。普通请求或讨论口令时不加载、不提及。
 
 ---
 
